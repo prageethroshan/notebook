@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Notebook | 14-Day Protocol</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0a0b;
+            --bg-card: #131315;
+            --bg-elevated: #1a1a1d;
+            --bg-paper: #1e1e21;
+            --accent: #ff3b30;
+            --accent-glow: rgba(255, 59, 48, 0.3);
+            --success: #30d158;
+            --success-glow: rgba(48, 209, 88, 0.3);
+            --warning: #ffd60a;
+            --text-primary: #ffffff;
+            --text-secondary: #8e8e93;
+            --text-muted: #48484a;
+            --border: #2c2c2e;
+            --ink: #e8e8e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 80% 0%, rgba(255, 59, 48, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 100%, rgba(48, 209, 88, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .back-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--accent);
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1 span {
+            color: var(--accent);
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-item strong {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-tab {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        /* Main Layout */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Day Sidebar */
+        .day-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .day-sidebar-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .day-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+        }
+
+        .day-link:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .day-link.active {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            background: rgba(255, 59, 48, 0.05);
+        }
+
+        .day-link.has-content::after {
+            content: '●';
+            color: var(--success);
+            font-size: 0.5rem;
+            margin-left: auto;
+        }
+
+        .day-num {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem;
+            width: 28px;
+            color: var(--accent);
+        }
+
+        /* Editor Area */
+        .editor-area {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .editor-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .editor-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .editor-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .editor-btn:hover {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .editor-btn.save {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .editor-btn.save:hover {
+            box-shadow: 0 0 15px var(--success-glow);
+        }
+
+        /* Sections within editor */
+        .editor-sections {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .note-section {
+            margin-bottom: 2rem;
+        }
+
+        .note-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-icon {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* Text Areas */
+        .note-textarea {
+            width: 100%;
+            min-height: 120px;
+            background: var(--bg-paper);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            padding: 1rem 1.25rem;
+            resize: vertical;
+            transition: border-color 0.2s ease;
+        }
+
+        .note-textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .note-textarea::placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        /* Task Input List */
+        .task-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .task-input-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .task-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            width: 30px;
+        }
+
+        .task-input {
+            flex: 1;
+            background: var(--bg-paper);
+            border: 1px solid var(--border);
+            color: var(--ink);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.75rem 1rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .task-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Ideas Page */
+        .ideas-container {
+            padding: 1.5rem;
+        }
+
+        .ideas-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .ideas-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+        }
+
+        .add-idea-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent);
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .add-idea-btn:hover {
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .ideas-instruction {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            padding: 1rem;
+            background: var(--bg-elevated);
+            border-left: 3px solid var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .idea-card {
+            background: var(--bg-paper);
+            border: 1px solid var(--border);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .idea-card.active-goal {
+            border-color: var(--success);
+            background: rgba(48, 209, 88, 0.05);
+        }
+
+        .idea-card.active-goal::before {
+            content: 'ACTIVE GOAL';
+            position: absolute;
+            top: -10px;
+            right: 1rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            letter-spacing: 0.1em;
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.5rem;
+        }
+
+        .idea-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--ink);
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            resize: none;
+        }
+
+        .idea-input:focus {
+            outline: none;
+        }
+
+        .idea-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .idea-action-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            padding: 0.35rem 0.75rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .idea-action-btn:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-secondary);
+        }
+
+        .idea-action-btn.set-active {
+            border-color: var(--success);
+            color: var(--success);
+        }
+
+        .idea-action-btn.delete:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Rules Page */
+        .rules-container {
+            padding: 1.5rem;
+        }
+
+        .rules-header {
+            margin-bottom: 2rem;
+        }
+
+        .rules-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .rules-subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .permanent-rules {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .rule-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border);
+        }
+
+        .rule-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .rule-text {
+            flex: 1;
+        }
+
+        .rule-text h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .rule-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .rule-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .rule-checkbox.checked {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .rule-checkbox::after {
+            content: '✓';
+            color: transparent;
+            font-size: 0.8rem;
+        }
+
+        .rule-checkbox.checked::after {
+            color: white;
+        }
+
+        /* Final Commitment */
+        .final-commitment {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), var(--bg-card));
+            border: 1px solid var(--accent);
+        }
+
+        .commitment-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .commitment-text {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Save indicator */
+        .save-indicator {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.75rem 1.25rem;
+            background: var(--success);
+            color: white;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .save-indicator.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hidden sections */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <a href="tracker.html" class="back-link">← TRACKER</a>
+                <h1>RESET <span>NOTEBOOK</span></h1>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span>Entries:</span>
+                    <strong id="totalEntries">0</strong>
+                </div>
+                <div class="stat-item">
+                    <span>Words:</span>
+                    <strong id="totalWords">0</strong>
+                </div>
+            </div>
+        </header>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="daily">DAILY JOURNAL</button>
+            <button class="nav-tab" data-tab="ideas">IDEAS & GOALS</button>
+            <button class="nav-tab" data-tab="rules">MY RULES</button>
+        </div>
+
+        <!-- Daily Journal Tab -->
+        <div class="tab-content" id="daily-tab">
+            <div class="main-layout">
+                <div class="day-sidebar">
+                    <div class="day-sidebar-title">Select Day</div>
+                    <div id="daySidebar"></div>
+                </div>
+
+                <div class="editor-area">
+                    <div class="editor-header">
+                        <div>
+                            <div class="editor-title" id="editorTitle">Day 1 — Cut the Poison</div>
+                            <div class="editor-date" id="editorDate"></div>
+                        </div>
+                        <div class="editor-actions">
+                            <button class="editor-btn" onclick="clearCurrentDay()">CLEAR</button>
+                            <button class="editor-btn save" onclick="saveCurrentDay()">SAVE ✓</button>
+                        </div>
+                    </div>
+
+                    <div class="editor-sections" id="editorSections">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ideas Tab -->
+        <div class="tab-content hidden" id="ideas-tab">
+            <div class="editor-area">
+                <div class="ideas-container">
+                    <div class="ideas-header">
+                        <div class="ideas-title">All Your Ideas</div>
+                        <button class="add-idea-btn" onclick="addIdea()">+ ADD IDEA</button>
+                    </div>
+                    <div class="ideas-instruction">
+                        Day 3 Rule: Write all ideas here, then choose only ONE active goal for the 14 days. Ignore the rest.
+                    </div>
+                    <div id="ideasList"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Tab -->
+        <div class="tab-content hidden" id="rules-tab">
+            <div class="editor-area">
+                <div class="rules-container">
+                    <div class="rules-header">
+                        <div class="rules-title">My Permanent 5 Rules</div>
+                        <div class="rules-subtitle">Day 14: Choose the rules that will continue beyond the reset</div>
+                    </div>
+
+                    <div class="permanent-rules">
+                        <div class="rule-card">
+                            <div class="rule-number">1</div>
+                            <div class="rule-text">
+                                <h3>Fixed Wake-Up Time</h3>
+                                <p>Wake at the same time every day, no exceptions</p>
+                            </div>
+                            <div class="rule-checkbox" data-rule="wake" onclick="toggleRule(this)"></div>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-number">2</div>
+                            <div class="rule-text">
+                                <h3>No Social Media First 2 Hours</h3>
+                                <p>Protect the morning from poison</p>
+                            </div>
+                            <div class="rule-checkbox" data-rule="social" onclick="toggleRule(this)"></div>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-number">3</div>
+                            <div class="rule-text">
+                                <h3>Daily Movement</h3>
+                                <p>Walk or exercise every single day</p>
+                            </div>
+                            <div class="rule-checkbox" data-rule="movement" onclick="toggleRule(this)"></div>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-number">4</div>
+                            <div class="rule-text">
+                                <h3>Top 3 Tasks Only</h3>
+                                <p>Not 10. Not 15. Only 3 important tasks per day.</p>
+                            </div>
+                            <div class="rule-checkbox" data-rule="tasks" onclick="toggleRule(this)"></div>
+                        </div>
+                        <div class="rule-card">
+                            <div class="rule-number">5</div>
+                            <div class="rule-text">
+                                <h3>Prepare Tomorrow Tonight</h3>
+                                <p>Plan tomorrow before sleeping</p>
+                            </div>
+                            <div class="rule-checkbox" data-rule="prepare" onclick="toggleRule(this)"></div>
+                        </div>
+                    </div>
+
+                    <div class="final-commitment">
+                        <div class="commitment-label">YOUR FINAL COMMITMENT</div>
+                        <div class="commitment-text">"I do not need a perfect life. I need disciplined days."</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="save-indicator" id="saveIndicator">✓ Saved</div>
+
+    <script>
+        // Day titles
+        const dayTitles = {
+            1: "Cut the Poison",
+            2: "Rebuild Control",
+            3: "Stop Living in Your Head",
+            4: "Discipline Over Mood",
+            5: "Fix Your Environment",
+            6: "Repair Punctuality",
+            7: "First Review",
+            8: "Raise the Standard",
+            9: "Train the Ability to Start",
+            10: "Eliminate Passive Living",
+            11: "Build Self-Respect",
+            12: "Finish, Don't Merely Start",
+            13: "Simulate Your Better Life",
+            14: "Lock the Change"
+        };
+
+        // Day-specific prompts
+        const dayPrompts = {
+            1: {
+                reflection: "Write 3 areas damaged by your current habits (work/productivity, health, punctuality/self-respect):",
+                evening: "What was your avoided task? How did it feel to finally do it?"
+            },
+            2: {
+                reflection: "How did it feel to complete your first task before checking social media?",
+                evening: "What did you prepare for tomorrow?"
+            },
+            3: {
+                reflection: "What is your ONE active goal for the next 14 days?",
+                evening: "What visible output did you create today?"
+            },
+            4: {
+                reflection: "Did you work even when you didn't feel like it? What helped?",
+                evening: "How many focused minutes did you achieve?"
+            },
+            5: {
+                reflection: "Describe your workspace now. What changed?",
+                evening: "What task with deadline did you complete?"
+            },
+            6: {
+                reflection: "Why is lateness harming your identity and reputation?",
+                evening: "Did you use the fake-earlier-time technique? How did it work?"
+            },
+            7: {
+                reflection: "When did you lose time most this week? What triggered scrolling?",
+                evening: "What task did you avoid most? What improved?"
+            },
+            8: {
+                reflection: "Did you start with the hardest task? How did that feel?",
+                evening: "How did no-phone-during-meals go?"
+            },
+            9: {
+                reflection: "Which tasks did you start using the 5-minute rule?",
+                evening: "Did starting kill the resistance?"
+            },
+            10: {
+                reflection: "What MUST be done? What can wait? What should be ignored?",
+                evening: "Write tomorrow's hour-by-hour schedule:"
+            },
+            11: {
+                reflection: "What 3 promises did you make to yourself today?",
+                evening: "Did you keep all 3 promises?"
+            },
+            12: {
+                reflection: "Why is unfinished work draining your confidence?",
+                evening: "What unfinished task did you complete?"
+            },
+            13: {
+                reflection: "How did it feel to behave like your disciplined self?",
+                evening: "What task made you proud today?"
+            },
+            14: {
+                reflection: "What improved in you? Which habits helped most?",
+                evening: "Which distractions still control you? What must continue daily?"
+            }
+        };
+
+        // State
+        let currentDay = 1;
+        let notebook = loadNotebook();
+
+        function loadNotebook() {
+            const saved = localStorage.getItem('resetNotebook');
+            return saved ? JSON.parse(saved) : {
+                dailyNotes: {},
+                ideas: [],
+                activeGoal: null,
+                rules: {},
+                startDate: new Date().toISOString()
+            };
+        }
+
+        function saveNotebook() {
+            localStorage.setItem('resetNotebook', JSON.stringify(notebook));
+            showSaveIndicator();
+            updateStats();
+        }
+
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => indicator.classList.remove('show'), 2000);
+        }
+
+        // Tab navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+                document.getElementById(`${tab.dataset.tab}-tab`).classList.remove('hidden');
+            });
+        });
+
+        // Day sidebar
+        function renderDaySidebar() {
+            const sidebar = document.getElementById('daySidebar');
+            sidebar.innerHTML = '';
+            
+            for (let i = 1; i <= 14; i++) {
+                const hasContent = notebook.dailyNotes[i] && (
+                    notebook.dailyNotes[i].reflection ||
+                    notebook.dailyNotes[i].evening ||
+                    notebook.dailyNotes[i].tasks?.some(t => t)
+                );
+                
+                const link = document.createElement('div');
+                link.className = `day-link ${i === currentDay ? 'active' : ''} ${hasContent ? 'has-content' : ''}`;
+                link.innerHTML = `<span class="day-num">${String(i).padStart(2, '0')}</span>${dayTitles[i]}`;
+                link.onclick = () => selectDay(i);
+                sidebar.appendChild(link);
+            }
+        }
+
+        function selectDay(day) {
+            saveCurrentDay();
+            currentDay = day;
+            renderDaySidebar();
+            renderEditor();
+        }
+
+        function renderEditor() {
+            const title = document.getElementById('editorTitle');
+            const date = document.getElementById('editorDate');
+            const sections = document.getElementById('editorSections');
+            
+            title.textContent = `Day ${currentDay} — ${dayTitles[currentDay]}`;
+            
+            const dayNote = notebook.dailyNotes[currentDay] || {};
+            const prompts = dayPrompts[currentDay];
+            
+            if (dayNote.date) {
+                date.textContent = new Date(dayNote.date).toLocaleDateString('en-US', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            } else {
+                date.textContent = 'Not started yet';
+            }
+
+            sections.innerHTML = `
+                <div class="note-section">
+                    <div class="section-header">
+                        <div class="section-icon">📝</div>
+                        <div class="section-label">Tomorrow's 3 Tasks</div>
+                    </div>
+                    <div class="task-inputs">
+                        <div class="task-input-row">
+                            <span class="task-number">1</span>
+                            <input type="text" class="task-input" id="task1" 
+                                   placeholder="Most important task..." 
+                                   value="${dayNote.tasks?.[0] || ''}"
+                                   oninput="autoSave()">
+                        </div>
+                        <div class="task-input-row">
+                            <span class="task-number">2</span>
+                            <input type="text" class="task-input" id="task2" 
+                                   placeholder="Second priority..." 
+                                   value="${dayNote.tasks?.[1] || ''}"
+                                   oninput="autoSave()">
+                        </div>
+                        <div class="task-input-row">
+                            <span class="task-number">3</span>
+                            <input type="text" class="task-input" id="task3" 
+                                   placeholder="Third task..." 
+                                   value="${dayNote.tasks?.[2] || ''}"
+                                   oninput="autoSave()">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-section">
+                    <div class="section-header">
+                        <div class="section-icon">💭</div>
+                        <div class="section-label">Reflection</div>
+                    </div>
+                    <textarea class="note-textarea" id="reflection" 
+                              placeholder="${prompts.reflection}"
+                              oninput="autoSave()">${dayNote.reflection || ''}</textarea>
+                </div>
+
+                <div class="note-section">
+                    <div class="section-header">
+                        <div class="section-icon">🌙</div>
+                        <div class="section-label">Evening Review</div>
+                    </div>
+                    <textarea class="note-textarea" id="evening" 
+                              placeholder="${prompts.evening}"
+                              oninput="autoSave()">${dayNote.evening || ''}</textarea>
+                </div>
+            `;
+        }
+
+        let autoSaveTimeout;
+        function autoSave() {
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(saveCurrentDay, 1000);
+        }
+
+        function saveCurrentDay() {
+            const task1 = document.getElementById('task1')?.value || '';
+            const task2 = document.getElementById('task2')?.value || '';
+            const task3 = document.getElementById('task3')?.value || '';
+            const reflection = document.getElementById('reflection')?.value || '';
+            const evening = document.getElementById('evening')?.value || '';
+
+            if (task1 || task2 || task3 || reflection || evening) {
+                notebook.dailyNotes[currentDay] = {
+                    tasks: [task1, task2, task3],
+                    reflection,
+                    evening,
+                    date: notebook.dailyNotes[currentDay]?.date || new Date().toISOString()
+                };
+                saveNotebook();
+                renderDaySidebar();
+            }
+        }
+
+        function clearCurrentDay() {
+            if (confirm('Clear all notes for this day?')) {
+                delete notebook.dailyNotes[currentDay];
+                saveNotebook();
+                renderEditor();
+                renderDaySidebar();
+            }
+        }
+
+        // Ideas
+        function renderIdeas() {
+            const list = document.getElementById('ideasList');
+            list.innerHTML = '';
+
+            notebook.ideas.forEach((idea, index) => {
+                const isActive = notebook.activeGoal === index;
+                const card = document.createElement('div');
+                card.className = `idea-card ${isActive ? 'active-goal' : ''}`;
+                card.innerHTML = `
+                    <textarea class="idea-input" placeholder="Write your idea here..." 
+                              oninput="updateIdea(${index}, this.value)">${idea}</textarea>
+                    <div class="idea-actions">
+                        <button class="idea-action-btn set-active" onclick="setActiveGoal(${index})">
+                            ${isActive ? '★ ACTIVE GOAL' : 'Set as Active Goal'}
+                        </button>
+                        <button class="idea-action-btn delete" onclick="deleteIdea(${index})">Delete</button>
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function addIdea() {
+            notebook.ideas.push('');
+            saveNotebook();
+            renderIdeas();
+        }
+
+        function updateIdea(index, value) {
+            notebook.ideas[index] = value;
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(saveNotebook, 1000);
+        }
+
+        function deleteIdea(index) {
+            if (confirm('Delete this idea?')) {
+                notebook.ideas.splice(index, 1);
+                if (notebook.activeGoal === index) {
+                    notebook.activeGoal = null;
+                } else if (notebook.activeGoal > index) {
+                    notebook.activeGoal--;
+                }
+                saveNotebook();
+                renderIdeas();
+            }
+        }
+
+        function setActiveGoal(index) {
+            notebook.activeGoal = index;
+            saveNotebook();
+            renderIdeas();
+        }
+
+        // Rules
+        function renderRules() {
+            document.querySelectorAll('.rule-checkbox').forEach(checkbox => {
+                const rule = checkbox.dataset.rule;
+                if (notebook.rules[rule]) {
+                    checkbox.classList.add('checked');
+                }
+            });
+        }
+
+        function toggleRule(element) {
+            const rule = element.dataset.rule;
+            notebook.rules[rule] = !notebook.rules[rule];
+            element.classList.toggle('checked');
+            saveNotebook();
+        }
+
+        // Stats
+        function updateStats() {
+            let entries = 0;
+            let words = 0;
+
+            Object.values(notebook.dailyNotes).forEach(note => {
+                if (note.reflection || note.evening || note.tasks?.some(t => t)) {
+                    entries++;
+                }
+                if (note.reflection) words += note.reflection.split(/\s+/).filter(w => w).length;
+                if (note.evening) words += note.evening.split(/\s+/).filter(w => w).length;
+                note.tasks?.forEach(t => {
+                    if (t) words += t.split(/\s+/).filter(w => w).length;
+                });
+            });
+
+            notebook.ideas.forEach(idea => {
+                if (idea) words += idea.split(/\s+/).filter(w => w).length;
+            });
+
+            document.getElementById('totalEntries').textContent = entries;
+            document.getElementById('totalWords').textContent = words;
+        }
+
+        // Initialize
+        renderDaySidebar();
+        renderEditor();
+        renderIdeas();
+        renderRules();
+        updateStats();
+    </script>
+</body>
+</html>
